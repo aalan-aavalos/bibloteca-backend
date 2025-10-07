@@ -1,0 +1,1785 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "bibloteca",
+    "version": "1.0.0",
+    "description": "OpenAPI generado automáticamente desde colección Postman + complementos a partir de la colección."
+  },
+  "servers": [
+    {
+      "url": "http://localhost:5000"
+    }
+  ],
+  "tags": [
+    {
+      "name": "Materiales"
+    },
+    {
+      "name": "Usuarios"
+    },
+    {
+      "name": "Prestamo"
+    },
+    {
+      "name": "Autor"
+    },
+    {
+      "name": "Categoria"
+    },
+    {
+      "name": "Editorial"
+    },
+    {
+      "name": "Login"
+    },
+    {
+      "name": "Auth"
+    }
+  ],
+  "paths": {
+    "/api/materiales": {
+      "get": {
+        "tags": [
+          "Materiales"
+        ],
+        "summary": "getMateriales",
+        "operationId": "get_materiales",
+        "parameters": [
+          {
+            "name": "categoria",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "description": "Filtra por categoría (ej. 'Fantasía')"
+          },
+          {
+            "name": "tipo",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "description": "Filtra por tipo (ej. 'libro')"
+          },
+          {
+            "name": "disponibilidad",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "disponible",
+                "prestado"
+              ]
+            },
+            "description": "Filtra por disponibilidad"
+          },
+          {
+            "name": "titulo",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "description": "Búsqueda por título (contiene)"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Listado de materiales",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Material"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Materiales"
+        ],
+        "summary": "createMaterial",
+        "operationId": "post_materiales",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MaterialCreate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Creado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Material"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/materiales/{id}": {
+      "get": {
+        "tags": [
+          "Materiales"
+        ],
+        "summary": "getMaterialById",
+        "operationId": "get_material_by_id",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Mongo ObjectId"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Material"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No encontrado"
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Materiales"
+        ],
+        "summary": "updateMaterial",
+        "operationId": "put_material",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Mongo ObjectId"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MaterialUpdate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Actualizado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Material"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No encontrado"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      },
+      "delete": {
+        "tags": [
+          "Materiales"
+        ],
+        "summary": "deleteMaterial",
+        "operationId": "delete_material",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Mongo ObjectId"
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Eliminado"
+          },
+          "404": {
+            "description": "No encontrado"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/usuarios": {
+      "get": {
+        "tags": [
+          "Usuarios"
+        ],
+        "summary": "getUsuarios",
+        "operationId": "get_usuarios",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Usuario"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      },
+      "post": {
+        "tags": [
+          "Usuarios"
+        ],
+        "summary": "createUsuario",
+        "operationId": "post_usuarios",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UsuarioCreate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Creado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Usuario"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/usuarios/{id}": {
+      "get": {
+        "tags": [
+          "Usuarios"
+        ],
+        "summary": "getUsuarioById",
+        "operationId": "get_usuario_by_id",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Mongo ObjectId"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Usuario"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No encontrado"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      },
+      "put": {
+        "tags": [
+          "Usuarios"
+        ],
+        "summary": "updateUsuario",
+        "operationId": "put_usuario",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Mongo ObjectId"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UsuarioUpdate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Actualizado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Usuario"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No encontrado"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      },
+      "delete": {
+        "tags": [
+          "Usuarios"
+        ],
+        "summary": "deleteUsuario",
+        "operationId": "delete_usuario",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Mongo ObjectId"
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Eliminado"
+          },
+          "404": {
+            "description": "No encontrado"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/usuarios/prestamos/{id}": {
+      "get": {
+        "tags": [
+          "Usuarios"
+        ],
+        "summary": "getPrestamosByUsuario",
+        "operationId": "get_prestamos_por_usuario",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Mongo ObjectId del usuario"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Listado de préstamos del usuario",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Prestamo"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/prestamos": {
+      "get": {
+        "tags": [
+          "Prestamo"
+        ],
+        "summary": "getPrestamos",
+        "operationId": "get_prestamos",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Prestamo"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      },
+      "post": {
+        "tags": [
+          "Prestamo"
+        ],
+        "summary": "createPrestamo",
+        "operationId": "post_prestamos",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PrestamoCreate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Creado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Prestamo"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/prestamos/{id}": {
+      "get": {
+        "tags": [
+          "Prestamo"
+        ],
+        "summary": "getPrestamoById",
+        "operationId": "get_prestamo_by_id",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Mongo ObjectId"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Prestamo"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No encontrado"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/prestamos/devolucion": {
+      "post": {
+        "tags": [
+          "Prestamo"
+        ],
+        "summary": "registrarDevolucion",
+        "operationId": "post_prestamo_devolucion",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DevolucionCreate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Devolución registrada",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Prestamo"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/prestamos/retrasados": {
+      "get": {
+        "tags": [
+          "Prestamo"
+        ],
+        "summary": "getPrestamosRetrasados",
+        "operationId": "get_prestamos_retrasados",
+        "responses": {
+          "200": {
+            "description": "Listado de préstamos retrasados",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Prestamo"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/autores": {
+      "get": {
+        "tags": [
+          "Autor"
+        ],
+        "summary": "getAutor",
+        "operationId": "get_autores",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Autor"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      },
+      "post": {
+        "tags": [
+          "Autor"
+        ],
+        "summary": "createAutor",
+        "operationId": "post_autores",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AutorCreate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Creado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Autor"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/autores/{id}": {
+      "put": {
+        "tags": [
+          "Autor"
+        ],
+        "summary": "updateAutor",
+        "operationId": "put_autor",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Mongo ObjectId"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AutorUpdate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Actualizado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Autor"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No encontrado"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      },
+      "delete": {
+        "tags": [
+          "Autor"
+        ],
+        "summary": "deleteAutor",
+        "operationId": "delete_autor",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Mongo ObjectId"
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Eliminado"
+          },
+          "404": {
+            "description": "No encontrado"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/categorias": {
+      "get": {
+        "tags": [
+          "Categoria"
+        ],
+        "summary": "getCategoria",
+        "operationId": "get_categorias",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Categoria"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      },
+      "post": {
+        "tags": [
+          "Categoria"
+        ],
+        "summary": "createCategoria",
+        "operationId": "post_categorias",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CategoriaCreate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Creado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Categoria"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/categorias/{id}": {
+      "put": {
+        "tags": [
+          "Categoria"
+        ],
+        "summary": "updateCategoria",
+        "operationId": "put_categoria",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Mongo ObjectId"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CategoriaUpdate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Actualizado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Categoria"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No encontrado"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      },
+      "delete": {
+        "tags": [
+          "Categoria"
+        ],
+        "summary": "deleteCategoria",
+        "operationId": "delete_categoria",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Mongo ObjectId"
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Eliminado"
+          },
+          "404": {
+            "description": "No encontrado"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/editoriales": {
+      "get": {
+        "tags": [
+          "Editorial"
+        ],
+        "summary": "getEditorial",
+        "operationId": "get_editoriales",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Editorial"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      },
+      "post": {
+        "tags": [
+          "Editorial"
+        ],
+        "summary": "createEditorial",
+        "operationId": "post_editoriales",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EditorialCreate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Creado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Editorial"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/editoriales/{id}": {
+      "put": {
+        "tags": [
+          "Editorial"
+        ],
+        "summary": "updateEditorial",
+        "operationId": "put_editorial",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Mongo ObjectId"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EditorialUpdate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Actualizado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Editorial"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No encontrado"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      },
+      "delete": {
+        "tags": [
+          "Editorial"
+        ],
+        "summary": "deleteEditorial",
+        "operationId": "delete_editorial",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Mongo ObjectId"
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Eliminado"
+          },
+          "404": {
+            "description": "No encontrado"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/auth": {
+      "post": {
+        "tags": [
+          "Login"
+        ],
+        "summary": "login (simple)",
+        "operationId": "post_login_simple",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Login"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Autenticación exitosa"
+          },
+          "401": {
+            "description": "Credenciales inválidas"
+          }
+        }
+      }
+    },
+    "/api/auth/register": {
+      "post": {
+        "tags": [
+          "Auth"
+        ],
+        "summary": "register",
+        "operationId": "post_auth_register",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UsuarioCreate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Usuario registrado (pendiente de verificación)"
+          }
+        }
+      }
+    },
+    "/api/auth/send-verification-code": {
+      "post": {
+        "tags": [
+          "Auth"
+        ],
+        "summary": "sendVerificationCode",
+        "operationId": "post_auth_send_verification_code",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "correo": {
+                    "type": "string",
+                    "format": "email"
+                  }
+                },
+                "required": [
+                  "correo"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Código enviado"
+          }
+        }
+      }
+    },
+    "/api/auth/verify-email": {
+      "post": {
+        "tags": [
+          "Auth"
+        ],
+        "summary": "verifyEmail",
+        "operationId": "post_auth_verify_email",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "correo": {
+                    "type": "string",
+                    "format": "email"
+                  },
+                  "code": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "correo",
+                  "code"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Correo verificado"
+          },
+          "400": {
+            "description": "Código inválido"
+          }
+        }
+      }
+    },
+    "/api/auth/forgot-password": {
+      "post": {
+        "tags": [
+          "Auth"
+        ],
+        "summary": "forgotPassword",
+        "operationId": "post_auth_forgot_password",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "correo": {
+                    "type": "string",
+                    "format": "email"
+                  }
+                },
+                "required": [
+                  "correo"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Instrucciones enviadas"
+          }
+        }
+      }
+    },
+    "/api/auth/reset-password": {
+      "post": {
+        "tags": [
+          "Auth"
+        ],
+        "summary": "resetPassword",
+        "operationId": "post_auth_reset_password",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "correo": {
+                    "type": "string",
+                    "format": "email"
+                  },
+                  "token": {
+                    "type": "string"
+                  },
+                  "nuevaClave": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "correo",
+                  "token",
+                  "nuevaClave"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Clave actualizada"
+          },
+          "400": {
+            "description": "Token inválido/expirado"
+          }
+        }
+      }
+    },
+    "/api/auth/login/step1": {
+      "post": {
+        "tags": [
+          "Auth"
+        ],
+        "summary": "login step1 (OTP)",
+        "operationId": "post_auth_login_step1",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "correo": {
+                    "type": "string",
+                    "format": "email"
+                  },
+                  "clave": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "correo",
+                  "clave"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OTP enviado"
+          },
+          "401": {
+            "description": "Credenciales inválidas"
+          }
+        }
+      }
+    },
+    "/api/auth/login/verify-otp": {
+      "post": {
+        "tags": [
+          "Auth"
+        ],
+        "summary": "verify-otp",
+        "operationId": "post_auth_login_verify_otp",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "userId": {
+                    "type": "string"
+                  },
+                  "otp": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "userId",
+                  "otp"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Autenticación completada"
+          },
+          "400": {
+            "description": "OTP inválido"
+          }
+        }
+      }
+    },
+    "/api/auth/logout": {
+      "post": {
+        "tags": [
+          "Auth"
+        ],
+        "summary": "logout",
+        "operationId": "post_auth_logout",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "userId": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "userId"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Sesión cerrada"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
+      }
+    },
+    "schemas": {
+      "MaterialBase": {
+        "type": "object",
+        "properties": {
+          "tipo": {
+            "type": "string",
+            "example": "libro"
+          },
+          "titulo": {
+            "type": "string",
+            "example": "Harry Potter y la piedra filosofal"
+          },
+          "autor": {
+            "type": "string",
+            "example": "J.K. Rowling"
+          },
+          "codigo": {
+            "type": "string",
+            "example": "HP001"
+          },
+          "categoria": {
+            "type": "string",
+            "example": "Fantasía"
+          },
+          "ejemplaresTotal": {
+            "type": "integer",
+            "example": 5
+          },
+          "ejemplaresDisponibles": {
+            "type": "integer",
+            "example": 3
+          },
+          "fechaPublicacion": {
+            "type": "string",
+            "format": "date",
+            "example": "1997-06-26"
+          },
+          "editorial": {
+            "type": "string",
+            "example": "Penguin Random House"
+          },
+          "ubicacion": {
+            "type": "string",
+            "example": "Estante A1"
+          },
+          "estado": {
+            "type": "string",
+            "example": "disponible"
+          },
+          "imagenPortada": {
+            "type": "string",
+            "example": "https://example.com/hp1.jpg"
+          },
+          "edicion": {
+            "type": "string",
+            "example": "Primera"
+          },
+          "paginas": {
+            "type": "integer",
+            "example": 223
+          }
+        }
+      },
+      "MaterialCreate": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/MaterialBase"
+          }
+        ]
+      },
+      "MaterialUpdate": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/MaterialBase"
+          }
+        ]
+      },
+      "Material": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/MaterialBase"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "_id": {
+                "type": "string"
+              }
+            }
+          }
+        ]
+      },
+      "UsuarioBase": {
+        "type": "object",
+        "properties": {
+          "nombre": {
+            "type": "string",
+            "example": "Alan"
+          },
+          "apellido": {
+            "type": "string",
+            "example": "Avalos"
+          },
+          "identificacion": {
+            "type": "string",
+            "example": "AANA"
+          },
+          "correo": {
+            "type": "string",
+            "format": "email",
+            "example": "alan@a.a"
+          },
+          "telefono": {
+            "type": "string",
+            "example": "4281108561"
+          }
+        }
+      },
+      "UsuarioCreate": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/UsuarioBase"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "clave": {
+                "type": "string",
+                "example": "1234"
+              }
+            },
+            "required": [
+              "nombre",
+              "apellido",
+              "identificacion",
+              "correo",
+              "telefono",
+              "clave"
+            ]
+          }
+        ]
+      },
+      "UsuarioUpdate": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/UsuarioBase"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "clave": {
+                "type": "string",
+                "example": "1234"
+              }
+            }
+          }
+        ]
+      },
+      "Usuario": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/UsuarioBase"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "_id": {
+                "type": "string"
+              }
+            }
+          }
+        ]
+      },
+      "PrestamoBase": {
+        "type": "object",
+        "properties": {
+          "usuarioId": {
+            "type": "string",
+            "example": "680aec1bbc9eceac19ade609"
+          },
+          "materialId": {
+            "type": "string",
+            "example": "680ae9fd4186b7fc8195edac"
+          }
+        }
+      },
+      "PrestamoCreate": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/PrestamoBase"
+          }
+        ]
+      },
+      "Prestamo": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/PrestamoBase"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "_id": {
+                "type": "string"
+              },
+              "estado": {
+                "type": "string",
+                "example": "activo"
+              },
+              "fechaPrestamo": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "fechaDevolucion": {
+                "type": "string",
+                "format": "date-time",
+                "nullable": true
+              }
+            }
+          }
+        ]
+      },
+      "DevolucionCreate": {
+        "type": "object",
+        "properties": {
+          "prestamoId": {
+            "type": "string",
+            "example": "680af901d93b4ef5250e23ab"
+          },
+          "observaciones": {
+            "type": "string",
+            "example": "Libro devuelto con algunas marcas"
+          }
+        },
+        "required": [
+          "prestamoId"
+        ]
+      },
+      "AutorBase": {
+        "type": "object",
+        "properties": {
+          "nombre": {
+            "type": "string",
+            "example": "Octavio Paz"
+          },
+          "biografia": {
+            "type": "string",
+            "example": "Poeta y ensayista mexicano, premio Nobel de Literatura en 1990"
+          },
+          "foto": {
+            "type": "string",
+            "example": "https://ejemplo.com/fotos/paz.jpg"
+          }
+        }
+      },
+      "AutorCreate": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/AutorBase"
+          }
+        ]
+      },
+      "AutorUpdate": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/AutorBase"
+          }
+        ]
+      },
+      "Autor": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/AutorBase"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "_id": {
+                "type": "string"
+              }
+            }
+          }
+        ]
+      },
+      "CategoriaBase": {
+        "type": "object",
+        "properties": {
+          "nombre": {
+            "type": "string",
+            "example": "Sexto"
+          },
+          "descripcion": {
+            "type": "string",
+            "example": "Obras de carácter literario incluyendo novelas, poesía y teatro"
+          }
+        }
+      },
+      "CategoriaCreate": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/CategoriaBase"
+          }
+        ]
+      },
+      "CategoriaUpdate": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/CategoriaBase"
+          }
+        ]
+      },
+      "Categoria": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/CategoriaBase"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "_id": {
+                "type": "string"
+              }
+            }
+          }
+        ]
+      },
+      "EditorialBase": {
+        "type": "object",
+        "properties": {
+          "nombre": {
+            "type": "string",
+            "example": "Acantilado"
+          },
+          "pais": {
+            "type": "string",
+            "example": "España"
+          },
+          "fundacion": {
+            "type": "string",
+            "format": "date-time",
+            "example": "1999-01-01T00:00:00.000Z"
+          }
+        }
+      },
+      "EditorialCreate": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/EditorialBase"
+          }
+        ]
+      },
+      "EditorialUpdate": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/EditorialBase"
+          }
+        ]
+      },
+      "Editorial": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/EditorialBase"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "_id": {
+                "type": "string"
+              }
+            }
+          }
+        ]
+      },
+      "Login": {
+        "type": "object",
+        "properties": {
+          "correo": {
+            "type": "string",
+            "format": "email",
+            "example": "alan@a.a"
+          },
+          "clave": {
+            "type": "string",
+            "example": "1234"
+          }
+        },
+        "required": [
+          "correo",
+          "clave"
+        ]
+      }
+    }
+  }
+}
